@@ -149,7 +149,7 @@ work.subscribe(notification.filter.listed, (note, appName) => {
 
 The filter also exposes `getNotifications()`, `unsubscribe()`, `pause()`/`resume()`, and the
 `notification.filter.delivered` / `notification.filter.listed` event constants — see
-[FILTERING.md](https://mjr.me/Notification/filtering.html) for the full filter API.
+[FILTERING.md](FILTERING.md) for the full filter API.
 
 ## Configuration
 
