@@ -4,6 +4,9 @@ A Spoon for [Hammerspoon 2](https://www.hammerspoon.org/2) that reports notifica
 apps by reading Notification Center's database, and lets you filter and subscribe to them the way
 `hs.windowfilter` does for windows.
 
+Notification Center's database is undocumented, so its location and format may change in any
+macOS release. Any changes made will likely cause this tool to fail.
+
 > **This Spoon is for Hammerspoon 2 only.** It's a from-scratch JavaScript app, separate from
 > classic Hammerspoon, and the two can run side by side. If you're on classic (Lua) Hammerspoon,
 > use [m-j-r/NotificationsSpoon-lua](https://github.com/m-j-r/NotificationsSpoon-lua) instead —
@@ -14,8 +17,7 @@ apps by reading Notification Center's database, and lets you filter and subscrib
 * [Hammerspoon 2](https://www.hammerspoon.org/2) — the JavaScript-based rewrite, not classic
   Hammerspoon.
 * Full Disk Access granted to Hammerspoon2.app, in System Settings → Privacy & Security (it needs
-  its own grant, separate from classic Hammerspoon's). Notification Center's database is
-  undocumented, so its location and format may change in any macOS release.
+  its own grant, separate from classic Hammerspoon's).
 
 ## Installing
 
@@ -138,6 +140,10 @@ Override a property before first use, e.g. before calling `hs.spoons.load`:
 | `helperPath` | the Spoon's built `helper/vnode_watch` | the compiled change watcher |
 | `debounce` | `0.2` | seconds to wait after a change before reading the database |
 | `logger` | prefixes `console.error`/`console.warn` | the logger used by this module |
+
+## License
+
+MIT.
 
 ## See also
 
