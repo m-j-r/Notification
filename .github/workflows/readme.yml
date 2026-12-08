@@ -1,0 +1,56 @@
+name: README
+
+# Regenerates the list of Spoons in README.md, and commits it if it's changed. It needs
+# Settings › Actions › General › Workflow permissions set to "Read and write permissions". If
+# main is protected so that only pull requests can change it, run `npm run readme` yourself
+# instead, and delete this workflow.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: read
+
+concurrency:
+  group: readme
+  cancel-in-progress: true
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Where GitHub Pages publishes the docs, for the README's links to them. Without Pages,
+      # the links go to GitHub Pages' default address.
+      - name: Find the docs' address
+        id: pages
+        uses: actions/configure-pages@v6
+        continue-on-error: true
+
+      - name: Generate README.md
+        env:
+          SPOONS_DOCS_URL: ${{ steps.pages.outputs.base_url }}
+        run: npm run readme
+
+      - name: Commit README.md if it changed
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "README.md is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "Update the list of Spoons in README.md"
+          git push

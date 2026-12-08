@@ -1,0 +1,55 @@
+name: Lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint Spoons
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # setup-node also registers problem matchers, so ESLint's and tsc's errors are shown on
+      # the lines they're about, in pull requests.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Hammerspoon 2's API declarations, for ESLint's list of globals and the type check
+      - name: Download Hammerspoon 2's types
+        run: npm run types
+
+      - name: Check spoon.json files
+        run: npm run lint:spoons
+
+      - name: Lint JavaScript
+        run: npm run lint:js
+
+      - name: Check the tooling
+        run: npm test
+
+  typecheck:
+    # Checks the Spoons against Hammerspoon 2's API, which catches misspelled functions and
+    # wrong arguments. It can also complain about code that works, so it only warns: look at its
+    # annotations, but a failure here doesn't fail the workflow.
+    name: Type check (advisory)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck

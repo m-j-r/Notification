@@ -1,7 +1,0 @@
-{
-  "name": "Notification",
-  "author": "Matthew Richmond",
-  "version": "0.1",
-  "license": "MIT - https://opensource.org/licenses/MIT",
-  "description": "Reports notifications from other apps by reading Notification Center's database, and lets you filter and subscribe to them like hs.windowfilter does for windows."
-}

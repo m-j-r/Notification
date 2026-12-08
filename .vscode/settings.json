@@ -1,0 +1,10 @@
+{
+    "json.schemas": [
+        {
+            "fileMatch": [
+                "*.spoon2/spoon.json"
+            ],
+            "url": "./schema/spoon.schema.json"
+        }
+    ]
+}

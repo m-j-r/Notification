@@ -1,28 +1,37 @@
-// Notification
-//
-// Reports notifications from other apps by reading Notification Center's database, and lets you
-// filter and subscribe to them like hs.windowfilter does for windows.
-//
-// Hammerspoon 2 needs Full Disk Access to read the database. The database is undocumented, so
-// its location and format may change in any macOS release.
-//
-// Things to know:
-//  * Notifications are seen when Notification Center writes them, about five seconds after they
-//    stop arriving. One dismissed within about two seconds is never written, and each app keeps
-//    only its latest 100 notifications.
-//  * Notifications from apps whose "Allow notifications" setting is off are included, with
-//    silenced: true.
-//  * Any code you run in Hammerspoon can read your notifications through this module, including
-//    one-time codes. Avoid logging their text.
-//  * appName is read from the app bundle's own Info.plist (there's no v2 equivalent of v1's
-//    hs.application.nameForBundleID). A handful of apps localize their display name through a
-//    separate InfoPlist.strings file rather than storing it directly in Info.plist; for those,
-//    this returns the base (often English) name instead of the localized one.
-//
-// Usage:
-//   hs.spoons.load("Notification")
-//   const slack = notification.filter.new("com.tinyspeck.slackmacgap")
-//   slack.subscribe(notification.filter.delivered, (note) => console.log(note.title))
+/**
+ * Reports notifications from other apps by reading Notification Center's database, and lets you
+ * filter and subscribe to them like hs.windowfilter does for windows.
+ *
+ * Hammerspoon 2 needs Full Disk Access to read the database. Notification Center's database is
+ * undocumented, so its location and format may change in any macOS release; any changes made
+ * will likely cause this Spoon to fail.
+ *
+ * Subscribing to a filter starts the Spoon automatically, and stops it again once the last
+ * filter unsubscribes. Pass `start: true` to keep it running regardless.
+ *
+ * ### Things to know
+ *
+ * - Notifications are seen when Notification Center writes them to its database, about five
+ *   seconds after they stop arriving. One dismissed within about two seconds is never written,
+ *   and each app keeps only its latest 100 notifications.
+ * - Notifications from apps whose "Allow notifications" setting is off are included, with
+ *   `silenced: true`.
+ * - Any code you run in Hammerspoon can read your notifications through this module, including
+ *   one-time codes. Avoid logging their text.
+ * - `appName` is read from the app bundle's own `Info.plist`, since Hammerspoon 2 has no
+ *   equivalent of classic Hammerspoon's `hs.application.nameForBundleID`. A handful of apps
+ *   localize their display name through a separate `InfoPlist.strings` file rather than storing
+ *   it directly in `Info.plist`; for those, this returns the base (often English) name instead of
+ *   the localized one.
+ * - See [FILTERING.md](https://github.com/m-j-r/Notification/blob/main/FILTERING.md) for the full
+ *   filter API.
+ *
+ * @example
+ * hs.spoons.use("Notification")
+ *
+ * const slack = hs.spoons.Notification.filter.new("com.tinyspeck.slackmacgap")
+ * slack.subscribe(hs.spoons.Notification.filter.delivered, (note) => console.log(note.title, note.body))
+ */
 
 const Archive = require("./archive.js");
 const Database = require("./database.js");
@@ -40,30 +49,54 @@ function resolveDisplayName(bundleID) {
 }
 
 const notification = {
-  // Notification Center's database. Set the configuration variables before the first use.
+  /**
+   * Notification Center's database. Override it before first use if a macOS release moves it.
+   * @type {string}
+   */
   databasePath: `${GROUP}db2/db`,
 
-  // Notification Center's settings file, used for the silenced field and for app names.
+  /**
+   * Notification Center's settings file, used for the `silenced` field and for app names.
+   * Override it before first use if a macOS release moves it.
+   * @type {string}
+   */
   settingsPath: `${GROUP}Library/Preferences/group.com.apple.usernoted.plist`,
 
-  // The sqlite3 tool used to read the database.
+  /**
+   * The `sqlite3` tool used to read the database.
+   * @type {string}
+   */
   sqlite3Path: "/usr/bin/sqlite3",
 
-  // The compiled change watcher. Defaults to the one inside the Spoon, built with `make helper2`.
+  /**
+   * The compiled change watcher. Defaults to the one built inside the Spoon.
+   * @type {string}
+   */
   helperPath: undefined,
 
-  // Seconds to wait after a change before reading the database.
+  /**
+   * Seconds to wait after a change before reading the database.
+   * @type {number}
+   */
   debounce: 0.2,
 
-  // Seconds between 1 January 2001, which the database counts from, and 1 January 1970.
+  /**
+   * Seconds between 1 January 2001, which the database counts from, and 1 January 1970.
+   * @type {number}
+   */
   epochOffset: 978307200,
 
-  // Logger used by this module. There's no hs.logger in v2, so this just prefixes console.*.
+  /**
+   * The logger used by this module. There's no `hs.logger` in Hammerspoon 2, so this just
+   * prefixes `console.error`/`console.warn`.
+   * @type {object}
+   */
   logger: {
     e: (message) => console.error(`[Notification] ${message}`),
     w: (message) => console.warn(`[Notification] ${message}`),
   },
 
+  /** Called by Hammerspoon 2 when the Spoon is loaded. */
   init() {
     this.helperPath = this.helperPath || `${__dirname}/helper/vnode_watch`;
     this.filter = makeFilter(this);
@@ -148,9 +181,13 @@ const notification = {
     }
   },
 
-  // Starts reading the database and watching it for changes. Subscribing starts it
-  // automatically, and stops it again when the last filter unsubscribes; calling this yourself
-  // keeps it running until stop(). callback, if given, is called once the database has been read.
+  /**
+   * Starts reading the database and watching it for changes. Subscribing starts it
+   * automatically, and stops it again when the last filter unsubscribes; calling this yourself
+   * keeps it running until `stop()`.
+   * @param {function} [callback] Called once the database has been read
+   * @returns {object} The Spoon, so calls can be chained
+   */
   start(callback) {
     this._autoStarted = false;
     const database = this._database();
@@ -159,14 +196,20 @@ const notification = {
     return this;
   },
 
-  // Stops reading and watching the database, and stops the change watcher process.
+  /**
+   * Stops reading and watching the database, and stops the change watcher process.
+   * @returns {object} The Spoon, so calls can be chained
+   */
   stop() {
     this._autoStarted = false;
     if (this._db) this._db.stop();
     return this;
   },
 
-  // Returns true once the database has been read.
+  /**
+   * Whether the database has been read yet.
+   * @returns {boolean} `true` once the database has been read
+   */
   isReady() {
     return this._db !== undefined && this._db.isReady();
   },

@@ -1,8 +1,9 @@
 # Filtering
 
 `notification.filter` lets you build rules for which notifications you care about, and subscribe
-to events on just those. See [README.md](README.md) for the shape of the notification object
-itself.
+to events on just those. The examples below assume `const notification = hs.spoons.Notification`
+(after `hs.spoons.use("Notification")`). See [README.md](README.md) for the shape of the
+notification object itself.
 
 ## Creating a filter
 

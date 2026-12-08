@@ -1,0 +1,34 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Hammerspoon 2 Spoon manifest (spoon.json)",
+    "description": "The identity of a Hammerspoon 2 Spoon. hs.spoons.load() refuses to load a Spoon whose name, author, version or description is missing or empty, or whose minimumHSVersion isn't a version.",
+    "type": "object",
+    "required": ["name", "author", "version", "description"],
+    "properties": {
+        "name": {
+            "description": "The Spoon's name: its directory's name without .spoon2, and the name it's stored under on hs.spoons.",
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_][A-Za-z0-9_.-]*$"
+        },
+        "author": {
+            "description": "Who wrote the Spoon, e.g. \"Jane Dev <jane@example.com>\".",
+            "type": "string",
+            "pattern": "\\S"
+        },
+        "version": {
+            "description": "The Spoon's version. hs.spoons.update() reinstalls a Spoon when its version changes.",
+            "type": "string",
+            "pattern": "\\S"
+        },
+        "description": {
+            "description": "A one-line summary of what the Spoon does.",
+            "type": "string",
+            "pattern": "\\S"
+        },
+        "minimumHSVersion": {
+            "description": "The oldest Hammerspoon 2 the Spoon works with, as a Semantic Versioning version, e.g. 1.0.0-beta.4. Older versions refuse to load it.",
+            "type": "string",
+            "pattern": "^\\s*(0|[1-9]\\d*)(\\.(0|[1-9]\\d*)){0,2}(-((0|[1-9]\\d*|\\d*[A-Za-z-][0-9A-Za-z-]*)(\\.(0|[1-9]\\d*|\\d*[A-Za-z-][0-9A-Za-z-]*))*))?(\\+[0-9A-Za-z-]+(\\.[0-9A-Za-z-]+)*)?\\s*$"
+        }
+    }
+}

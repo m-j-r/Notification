@@ -1,0 +1,7 @@
+{
+    "name": "Example",
+    "author": "The Hammerspoon Team",
+    "version": "1.0.0",
+    "description": "Reminds you to take a break every so often.",
+    "minimumHSVersion": "1.0.0-beta.5"
+}

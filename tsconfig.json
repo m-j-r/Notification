@@ -1,0 +1,18 @@
+{
+  // Type-checks the Spoons' JavaScript against Hammerspoon 2's API (`npm run typecheck`), which
+  // catches misspelled functions and wrong arguments. types/hammerspoon.d.ts is downloaded by
+  // `npm run types`. Nothing is compiled: Spoons are plain JavaScript.
+  "compilerOptions": {
+    "target": "ES2025",
+    "lib": ["ES2025"],
+    "module": "commonjs",
+    "allowJs": true,
+    "checkJs": true,
+    "noEmit": true,
+    "strict": false,
+    "noImplicitAny": false,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["*.spoon2/**/*.js", "Spoons/*.spoon2/**/*.js", "types/*.d.ts"]
+}
