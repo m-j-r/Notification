@@ -21,7 +21,7 @@ macOS release. Any changes made will likely cause this tool to fail.
 ### Directly
 
 ```js
-hs.spoons.use("Notification", { source: "m-j-r/Notification" })
+hs.spoons.use("Notification", { source: "m-j-r/spoons2" })
 ```
 
 Add that to your Hammerspoon 2 config and it installs the Spoon the first time it runs, and keeps
@@ -30,7 +30,7 @@ it up to date with `hs.spoons.update()`.
 ### From a release
 
 Download the latest `Notification.spoon2.zip` from
-[Releases](https://github.com/m-j-r/Notification/releases), unzip it, and double-click the
+[Releases](https://github.com/m-j-r/spoons2/releases), unzip it, and double-click the
 resulting `Notification.spoon2` file — Hammerspoon 2 installs it into
 `~/.config/Hammerspoon2/Spoons/` automatically.
 
@@ -40,8 +40,8 @@ The change watcher helper is a small Swift binary that needs compiling once, wit
 command line tools installed:
 
 ```sh
-git clone https://github.com/m-j-r/Notification.git
-cd Notification
+git clone https://github.com/m-j-r/spoons2.git
+cd spoons2
 make install
 ```
 
@@ -53,7 +53,7 @@ make install
 
 ## The Spoons
 
-📖 **[Read the documentation for all of these Spoons](https://mjr.me/Notification/)**: every setting, hotkey action and method, with examples.
+📖 **[Read the documentation for all of these Spoons](https://mjr.me/spoons2/)**: every setting, hotkey action and method, with examples.
 
 | Spoon | Version | What it does |
 | --- | --- | --- |
@@ -72,13 +72,13 @@ Subscribing to a filter starts the Spoon automatically, and stops it again once 
 filter unsubscribes. Pass `start: true` to keep it running regardless.
 
 ```js
-hs.spoons.use("Notification", { source: "m-j-r/Notification" })
+hs.spoons.use("Notification", { source: "m-j-r/spoons2" })
 
 const slack = hs.spoons.Notification.filter.new("com.tinyspeck.slackmacgap")
 slack.subscribe(hs.spoons.Notification.filter.delivered, (note) => console.log(note.title, note.body))
 ```
 
-[Documentation](https://mjr.me/Notification/Notification.html) · [Source](Notification.spoon2)
+[Documentation](https://mjr.me/spoons2/Notification.html) · [Source](Notification.spoon2)
 
 <!-- END SPOONS -->
 
@@ -157,7 +157,7 @@ All of these have defaults that work on macOS Golden Gate, and you shouldn't nee
 of them for normal use. They're exposed as overridable properties because Notification Center's
 database and settings files are undocumented, and could move or change format in a future macOS
 release. If you're on a version of macOS where one of these defaults doesn't work, please
-[open an issue](https://github.com/m-j-r/Notification/issues).
+[open an issue](https://github.com/m-j-r/spoons2/issues).
 
 Override a property before first use, with `hs.spoons.use`'s `config` option, or by assigning to
 `hs.spoons.Notification.<property>` before calling `start()`:
