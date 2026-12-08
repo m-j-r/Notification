@@ -53,7 +53,7 @@ make install
 
 ## The Spoons
 
-📖 **[Read the documentation for all of these Spoons](https://m-j-r.github.io/Notification/)**: every setting, hotkey action and method, with examples.
+📖 **[Read the documentation for all of these Spoons](https://mjr.me/Notification/)**: every setting, hotkey action and method, with examples.
 
 | Spoon | Version | What it does |
 | --- | --- | --- |
@@ -78,7 +78,7 @@ const slack = hs.spoons.Notification.filter.new("com.tinyspeck.slackmacgap")
 slack.subscribe(hs.spoons.Notification.filter.delivered, (note) => console.log(note.title, note.body))
 ```
 
-[Documentation](https://m-j-r.github.io/Notification/Notification.html) · [Source](Notification.spoon2)
+[Documentation](https://mjr.me/Notification/Notification.html) · [Source](Notification.spoon2)
 
 <!-- END SPOONS -->
 
