@@ -1,0 +1,27 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Spoon
+        run: make install SPOONS_DIR=dist
+
+      - name: Zip Spoon
+        run: (cd dist && zip -r ../Notification.spoon2.zip Notification.spoon2)
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Notification.spoon2.zip
+          generate_release_notes: true
