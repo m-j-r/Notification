@@ -14,7 +14,8 @@ $(HELPER): helper/vnode_watch.swift
 install: helper
 	mkdir -p $(SPOONS_DIR)
 	rsync -a --delete --exclude .git --exclude .github --exclude .gitignore --exclude Makefile \
-		--exclude README.md --exclude helper/vnode_watch.dSYM ./ $(SPOONS_DIR)/$(SPOON)/
+		--exclude README.md --exclude FILTERING.md --exclude helper/vnode_watch.dSYM \
+		./ $(SPOONS_DIR)/$(SPOON)/
 
 clean:
 	rm -f $(HELPER)

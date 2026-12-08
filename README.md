@@ -117,8 +117,8 @@ work.subscribe(notification.filter.listed, (note, appName) => {
 * `silenced` — only allow notifications from silenced (`true`) or non-silenced (`false`) apps
 
 The filter also exposes `getNotifications()`, `unsubscribe()`, `pause()`/`resume()`, and the
-`notification.filter.delivered` / `notification.filter.listed` event constants — see the doc
-comments in `filter.js` for the full API.
+`notification.filter.delivered` / `notification.filter.listed` event constants — see
+[FILTERING.md](FILTERING.md) for the full filter API.
 
 ## Configuration
 
