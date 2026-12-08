@@ -1,6 +1,6 @@
 # Notification
 
-A [Hammerspoon 2](https://www.hammerspoon.org/2) Spoon that reports notifications from other apps.
+A [Hammerspoon 2](https://www.hammerspoon.org/) Spoon that reports notifications from other apps.
 Notification Center's database is undocumented, so its location and format may change in any
 macOS release. Any changes made will likely cause this tool to fail.
 
