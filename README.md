@@ -22,8 +22,9 @@ apps by reading Notification Center's database, and lets you filter and subscrib
 ### From a release
 
 Download the latest `Notification.spoon2.zip` from
-[Releases](https://github.com/m-j-r/Notification/releases), unzip it, and move
-`Notification.spoon2` into `~/.config/Hammerspoon2/Spoons/`.
+[Releases](https://github.com/m-j-r/Notification/releases), unzip it, and double-click the
+resulting `Notification.spoon2` file — Hammerspoon 2 installs it into
+`~/.config/Hammerspoon2/Spoons/` automatically.
 
 ### From source
 
