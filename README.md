@@ -122,7 +122,13 @@ The filter also exposes `getNotifications()`, `unsubscribe()`, `pause()`/`resume
 
 ## Configuration
 
-Set these before first use (e.g. before calling `hs.spoons.load`):
+All of these have defaults that work on macOS Golden Gate, and you shouldn't need to change any
+of them for normal use. They're exposed as overridable properties because Notification Center's
+database and settings files are undocumented, and could move or change format in a future macOS
+release. If you're on a version of macOS where one of these defaults doesn't work, please
+[open an issue](https://github.com/m-j-r/Notification/issues).
+
+Override a property before first use, e.g. before calling `hs.spoons.load`:
 
 | Property | Default | Meaning |
 |---|---|---|
