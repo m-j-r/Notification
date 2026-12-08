@@ -1,6 +1,6 @@
 # Notification
 
-A Spoon for [Hammerspoon 2](https://www.hammerspoon.org/2) that reports notifications from other
+A Spoon for [Hammerspoon 2](https://www.hammerspoon.org/) that reports notifications from other
 apps by reading Notification Center's database, and lets you filter and subscribe to them the way
 `hs.windowfilter` does for windows.
 
