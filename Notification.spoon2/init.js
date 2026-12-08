@@ -23,8 +23,7 @@
  *   localize their display name through a separate `InfoPlist.strings` file rather than storing
  *   it directly in `Info.plist`; for those, this returns the base (often English) name instead of
  *   the localized one.
- * - See [FILTERING.md](https://github.com/m-j-r/Notification/blob/main/FILTERING.md) for the full
- *   filter API.
+ * - See [the Filtering reference](filtering.html) for the full filter API.
  *
  * @example
  * hs.spoons.use("Notification")

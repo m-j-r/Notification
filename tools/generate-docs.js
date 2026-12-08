@@ -93,6 +93,10 @@ function layout({ title, repoName, spoons, current, body }) {
   <ul>
 ${nav}
   </ul>
+  <h2>Reference</h2>
+  <ul>
+    <li><a href="filtering.html"${current === "filtering" ? ' aria-current="page"' : ""}>Filtering</a></li>
+  </ul>
   <h2>Learn more</h2>
   <ul>
     <li><a href="${GUIDE}">The Spoons guide</a></li>
@@ -106,6 +110,16 @@ ${body}
 </body>
 </html>
 `
+}
+
+// FILTERING.md, rendered alongside the generated Spoon pages: repo-specific, since the template
+// doesn't have a convention for extra reference pages. The one link in it that only makes sense
+// in the repo (back to README.md) is retargeted to the Spoon's page in this same site.
+function filteringPage({ spoons, repoName }) {
+    const name = spoons[0]?.name ?? "Notification"
+    const text = fs.readFileSync(path.join(ROOT, "FILTERING.md"), "utf8")
+        .replace("[README.md](README.md)", `[${name}'s page](${encodeURIComponent(name)}.html)`)
+    return layout({ title: `Filtering: ${repoName}`, repoName, spoons, current: "filtering", body: md(text) })
 }
 
 function indexPage({ spoons, repoName, slug }) {
@@ -312,6 +326,10 @@ function main() {
         fs.writeFileSync(path.join(outDir, `${spoon.name}.html`), spoonPage({ spoon, analysis, spoons, repoName, slug }))
     }
 
+    if (fs.existsSync(path.join(ROOT, "FILTERING.md"))) {
+        fs.writeFileSync(path.join(outDir, "filtering.html"), filteringPage({ spoons, repoName }))
+    }
+
     console.log(`Wrote docs for ${spoons.length} Spoon${spoons.length === 1 ? "" : "s"} to ${path.relative(process.cwd(), outDir) || "."}`)
 }
 
@@ -319,4 +337,4 @@ if (require.main === module) {
     main()
 }
 
-module.exports = { spoonPage, indexPage }
+module.exports = { spoonPage, indexPage, filteringPage }
