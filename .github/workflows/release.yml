@@ -10,15 +10,12 @@ permissions:
 
 jobs:
   release:
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build Spoon
-        run: make install SPOONS_DIR="$RUNNER_TEMP/dist"
-
       - name: Zip Spoon
-        run: (cd "$RUNNER_TEMP/dist" && zip -r "$GITHUB_WORKSPACE/Notification.spoon2.zip" Notification.spoon2)
+        run: zip -r Notification.spoon2.zip Notification.spoon2
 
       - name: Create release
         uses: softprops/action-gh-release@v2

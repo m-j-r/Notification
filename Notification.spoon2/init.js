@@ -68,12 +68,6 @@ const notification = {
   sqlite3Path: "/usr/bin/sqlite3",
 
   /**
-   * The compiled change watcher. Defaults to the one built inside the Spoon.
-   * @type {string}
-   */
-  helperPath: undefined,
-
-  /**
    * Seconds to wait after a change before reading the database.
    * @type {number}
    */
@@ -97,7 +91,6 @@ const notification = {
 
   /** Called by Hammerspoon 2 when the Spoon is loaded. */
   init() {
-    this.helperPath = this.helperPath || `${__dirname}/helper/vnode_watch`;
     this.filter = makeFilter(this);
     this._filters = new Set();
     this._names = {};
@@ -145,7 +138,6 @@ const notification = {
       this._db = new Database({
         databasePath: this.databasePath,
         sqlite3Path: this.sqlite3Path,
-        helperPath: this.helperPath,
         debounce: this.debounce,
         epochOffset: this.epochOffset,
         logger: this.logger,

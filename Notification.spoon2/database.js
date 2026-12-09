@@ -377,56 +377,15 @@ class Database {
     });
   }
 
-  _helperOutput(generation, stream, data) {
-    if (generation !== this.generation) return;
-    if (stream === "stderr") {
-      this.helperError = (this.helperError || "") + data;
-      return;
-    }
-    for (const line of data.split("\n")) {
-      if (line === "watching") {
-        this.backoff = null;
-        this._schedule();
-      } else if (line === "change") {
-        this._schedule();
-      }
-    }
-  }
-
-  _helperExited(generation, code, stderr) {
-    if (generation !== this.generation || !this.running) return;
-    this.helperTask = null;
-    const message = trim(this.helperError || stderr || "");
-    this.helperError = null;
-    let delay;
-    if (code === 3) {
-      delay = 0.3;
-    } else {
-      delay = this.backoff || 1;
-      this.backoff = Math.min(delay * 2, 30);
-      const detail = message !== "" ? `: ${message}` : "";
-      this.config.logger.w(`change watcher exited (${code})${detail}; restarting in ${delay}s`);
-    }
-    this.restartTimer = hs.timer.doAfter(delay, () => {
-      this.restartTimer = null;
-      this._startHelper();
-    });
-  }
-
-  _startHelper() {
+  _startWatcher() {
     if (!this.running) return;
-    const generation = this.generation;
-    this.helperTask = hs.task.create(
-      this.config.helperPath,
-      [`${this.config.databasePath}-wal`],
-      (code, reason, error) => this._helperExited(generation, code, trim(error || "")),
-      undefined,
-      (stream, data) => this._helperOutput(generation, stream, data)
-    );
-    if (!(this.helperTask && this.helperTask.start())) {
-      this.helperTask = null;
-      this.config.logger.e(`unable to start the change watcher at ${this.config.helperPath}`);
-      this._helperExited(generation, -1, "");
+    try {
+      const watcher = hs.fs.createPathWatcher(`${this.config.databasePath}-wal`);
+      watcher.setCallback(() => this._schedule());
+      watcher.start();
+      this.watcher = watcher;
+    } catch (e) {
+      this.config.logger.e(`unable to watch for database changes: ${e && e.message ? e.message : e}`);
     }
   }
 
@@ -434,8 +393,7 @@ class Database {
     if (this.running) return this;
     this.running = true;
     this.generation++;
-    this.backoff = null;
-    this._startHelper();
+    this._startWatcher();
     this.check();
     return this;
   }
@@ -443,15 +401,16 @@ class Database {
   stop() {
     this.running = false;
     this.generation++;
-    for (const name of ["debounceTimer", "futureTimer", "restartTimer"]) {
+    for (const name of ["debounceTimer", "futureTimer"]) {
       if (this[name]) {
         this[name].stop();
         this[name] = null;
       }
     }
-    if (this.helperTask) {
-      this.helperTask.terminate();
-      this.helperTask = null;
+    if (this.watcher) {
+      this.watcher.stop();
+      this.watcher.destroy();
+      this.watcher = null;
     }
     if (this.queryTask) {
       this.queryTask.terminate();
