@@ -5,9 +5,8 @@ Notification Center's database is undocumented, so its location and format may c
 macOS release. Any changes made will likely cause this tool to fail.
 
 > **This Spoon is for Hammerspoon 2 only.** It's a from-scratch JavaScript app, separate from
-> classic Hammerspoon, and the two can run side by side. If you're on classic (Lua) Hammerspoon,
-> use [m-j-r/NotificationsSpoon-lua](https://github.com/m-j-r/NotificationsSpoon-lua) instead —
-> this one won't load there, since classic Hammerspoon doesn't run JS Spoons.
+> classic Hammerspoon, and the two can run side by side — this one won't load under classic
+> Hammerspoon, since it doesn't run JS Spoons.
 
 ## Requirements
 
@@ -187,8 +186,3 @@ hs.spoons.use("Notification", { path: "/path/to/Notification.spoon2" })
 ## License
 
 MIT.
-
-## See also
-
-* [m-j-r/NotificationsSpoon-lua](https://github.com/m-j-r/NotificationsSpoon-lua) — the original
-  Spoon this was ported from, for classic (Lua) Hammerspoon.
